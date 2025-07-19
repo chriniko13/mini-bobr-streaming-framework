@@ -6,6 +6,7 @@ import com.third.mini.bobr.framework.common.task.Task;
 import com.third.mini.bobr.framework.common.task.TaskManagerRegistration;
 import com.third.mini.bobr.framework.common.task.TaskStatus;
 import io.netty.channel.ChannelFuture;
+import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import lombok.extern.slf4j.Slf4j;
@@ -76,6 +77,7 @@ public final class TaskManager implements TaskExecutor.TaskStatusUpdater {
     }
 
 
+    @ChannelHandler.Sharable
     private final class TaskManagerHandler extends ChannelInboundHandlerAdapter {
         @Override
         public void channelRead(ChannelHandlerContext ctx, Object msg) throws TaskManagerStatusUpdateReportFailureException {
@@ -118,23 +120,7 @@ public final class TaskManager implements TaskExecutor.TaskStatusUpdater {
     @Override
     public void updateStatus(TaskStatusUpdate statusUpdate) {
         try {
-            // Map our internal status to the common TaskStatus
-            final TaskStatus.Status status = switch (statusUpdate.getStatus()) {
-                case RUNNING -> TaskStatus.Status.RUNNING;
-                case COMPLETED -> TaskStatus.Status.COMPLETED;
-                case FAILED -> TaskStatus.Status.FAILED;
-                case CANCELED -> TaskStatus.Status.FAILED; // Map canceled to failed for now
-            };
-
-            // Create and send the status update
-            final TaskStatus taskStatus = new TaskStatus(
-                    statusUpdate.getTaskId(),
-                    statusUpdate.getJobId(),
-                    null, // Type is not used in the current implementation
-                    status,
-                    taskManagerId,
-                    statusUpdate.getErrorMessage()
-            );
+            final TaskStatus taskStatus = getTaskStatus(statusUpdate);
 
             log.debug("Sending task status update: {}", taskStatus);
             
@@ -154,8 +140,9 @@ public final class TaskManager implements TaskExecutor.TaskStatusUpdater {
                 TaskExecutor<?, ?> taskExecutor = runningExecutors.remove(statusUpdate.getTaskId());
                 assert taskExecutor != null; // by design
 
-
-
+                if (taskExecutor.isRunning()) {
+                    taskExecutor.cancel();
+                }
             }
             
         } catch (Exception e) {
@@ -163,6 +150,27 @@ public final class TaskManager implements TaskExecutor.TaskStatusUpdater {
             log.error(errorMsg, e);
             // In a production system, we'd want to retry failed status updates
         }
+    }
+
+    private TaskStatus getTaskStatus(TaskStatusUpdate statusUpdate) {
+
+        // Map our internal status to the common TaskStatus
+        final TaskStatus.Status status = switch (statusUpdate.getStatus()) {
+            case RUNNING -> TaskStatus.Status.RUNNING;
+            case COMPLETED -> TaskStatus.Status.COMPLETED;
+            case FAILED -> TaskStatus.Status.FAILED;
+            case CANCELED -> TaskStatus.Status.FAILED; // Map canceled to failed for now
+        };
+
+
+        return new TaskStatus(
+                statusUpdate.getTaskId(),
+                statusUpdate.getJobId(),
+                null, // Type is not used in the current implementation
+                status,
+                taskManagerId,
+                statusUpdate.getErrorMessage()
+        );
     }
 
 }

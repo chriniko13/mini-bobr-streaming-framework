@@ -37,6 +37,11 @@
         </dependency>
         <dependency>
             <groupId>com.mini.bobr.framework</groupId>
+            <artifactId>job-manager</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.mini.bobr.framework</groupId>
             <artifactId>common</artifactId>
             <version>${project.version}</version>
         </dependency>

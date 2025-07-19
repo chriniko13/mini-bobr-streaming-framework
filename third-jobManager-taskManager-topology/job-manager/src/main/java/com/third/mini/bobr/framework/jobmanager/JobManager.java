@@ -5,6 +5,7 @@ import com.third.mini.bobr.framework.common.network.NetworkUtils;
 import com.third.mini.bobr.framework.common.task.Task;
 import com.third.mini.bobr.framework.common.task.TaskManagerRegistration;
 import com.third.mini.bobr.framework.common.task.TaskStatus;
+import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import lombok.extern.slf4j.Slf4j;
@@ -33,6 +34,7 @@ public final class JobManager {
         log.info("JobManager started successfully");
     }
 
+    @ChannelHandler.Sharable
     private final class JobManagerHandler extends ChannelInboundHandlerAdapter {
         @Override
         public void channelRead(final ChannelHandlerContext ctx, final Object msg) {

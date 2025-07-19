@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * A sink function that collects elements into an in-memory list.
  */
-public class ListSinkFunction<T> implements SinkFunction<T> {
+public final class ListSinkFunction<T> implements SinkFunction<T> {
 
 
     private final List<T> resultList;

@@ -8,7 +8,7 @@ import lombok.extern.slf4j.Slf4j;
  * A map function that formats a Person's email address to be more professional.
  */
 @Slf4j
-public class PersonEmailFormatter implements MapFunction<Person, Person> {
+public final class PersonEmailFormatter implements MapFunction<Person, Person> {
 
     @Override
     public Person map(Person value) {

@@ -8,7 +8,7 @@ import lombok.Data;
  */
 @Data
 @AllArgsConstructor
-public class TaskStatusUpdate {
+public final class TaskStatusUpdate {
 
     private final String taskId;
     private final String jobId;

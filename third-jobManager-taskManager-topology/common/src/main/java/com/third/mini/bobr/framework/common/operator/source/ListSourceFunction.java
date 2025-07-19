@@ -15,7 +15,7 @@ import java.util.Objects;
  *
  * @param <T> The type of elements produced by this source
  */
-public class ListSourceFunction<T> implements SourceFunction<T> {
+public final class ListSourceFunction<T> implements SourceFunction<T> {
     private final List<T> elements;
     private transient volatile boolean isRunning = true;
 

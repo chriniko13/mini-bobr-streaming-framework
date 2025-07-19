@@ -80,7 +80,7 @@ public final class TaskManager implements TaskExecutor.TaskStatusUpdater {
     @ChannelHandler.Sharable
     private final class TaskManagerHandler extends ChannelInboundHandlerAdapter {
         @Override
-        public void channelRead(ChannelHandlerContext ctx, Object msg) throws TaskManagerStatusUpdateReportFailureException {
+        public void channelRead(ChannelHandlerContext ctx, Object msg) {
             if (msg instanceof Task) {
                 submitTask((Task<?, ?>) msg);
             }

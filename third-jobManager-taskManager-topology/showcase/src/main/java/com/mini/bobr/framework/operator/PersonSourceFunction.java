@@ -11,7 +11,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * A source function that generates a fixed list of Person records.
  */
 @Slf4j
-public class PersonSourceFunction implements SourceFunction<Person> {
+public final class PersonSourceFunction implements SourceFunction<Person> {
 
     private static final List<Person> PEOPLE = List.of(
         new Person("Alice", 30, "alice@example.com"),

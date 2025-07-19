@@ -10,8 +10,13 @@ import java.io.ObjectOutputStream;
 /**
  * Utility class for serializing and deserializing operators.
  */
-public class OperatorSerializationUtils {
-    
+public final class OperatorSerializationUtils {
+
+    private OperatorSerializationUtils() {
+        // no-op
+    }
+
+
     /**
      * Serializes an operator to a byte array.
      */

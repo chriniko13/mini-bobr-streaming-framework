@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * @param <T> The type of elements being passed between operators
  */
 @Slf4j
-public class ChainingOutput<T, R> implements Operator.Output<T>, Serializable {
+public final class ChainingOutput<T, R> implements Operator.Output<T>, Serializable {
 
 
     private final Operator<T, R> nextOperator;

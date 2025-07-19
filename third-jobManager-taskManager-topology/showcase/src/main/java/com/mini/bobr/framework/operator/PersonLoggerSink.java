@@ -8,7 +8,7 @@ import lombok.extern.slf4j.Slf4j;
  * A sink function that logs each Person record it receives.
  */
 @Slf4j
-public class PersonLoggerSink implements SinkFunction<Person> {
+public final class PersonLoggerSink implements SinkFunction<Person> {
 
     @Override
     public void write(Person value) throws Exception {

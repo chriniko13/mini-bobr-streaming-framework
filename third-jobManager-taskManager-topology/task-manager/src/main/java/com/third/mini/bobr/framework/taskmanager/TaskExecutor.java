@@ -253,7 +253,8 @@ public final class TaskExecutor<T, R> implements Runnable {
             log.debug("Would process input records for operator: {}",
                     operator.getClass().getSimpleName());
 
-            operator.process(null, output); // TODO we miss the previous value....
+            // TODO we miss the previous value.... ==> we need to provide previous value
+            operator.process(null, output);
 
         } catch (Exception e) {
             log.error("Error in operator execution", e);

@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Manages the topology of operators and their relationships.
  */
 @RequiredArgsConstructor
-public class ExecutionGraph {
+public final class ExecutionGraph {
 
     @Getter
     private final String jobId;

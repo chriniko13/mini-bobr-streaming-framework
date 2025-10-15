@@ -89,27 +89,33 @@ public class Main {
                 .build();
         
         // Build the execution graph
-        executionGraph.addOperator(sourceTask.getOperatorId(), source, sourceTask.getTaskId());
-        executionGraph.addOperator(mapTask.getOperatorId(), formatter, mapTask.getTaskId());
-        executionGraph.addOperator(sinkTask.getOperatorId(), sink, sinkTask.getTaskId());
+        executionGraph.addOperator(sourceTask.getOperatorId(), source,
+                sourceTask.getTaskId(), sourceTask
+        );
+        executionGraph.addOperator(mapTask.getOperatorId(), formatter,
+                mapTask.getTaskId(), mapTask
+        );
+        executionGraph.addOperator(sinkTask.getOperatorId(), sink,
+                sinkTask.getTaskId(), sinkTask
+        );
         
-        // Connect the operators
-        executionGraph.connectOperators(sourceTask.getOperatorId(), mapTask.getOperatorId());
-        executionGraph.connectOperators(mapTask.getOperatorId(), sinkTask.getOperatorId());
-
         // Submit tasks in reverse order (sink first, then map, then source)
         // This ensures all operators are registered before data starts flowing
         taskManager.submitTask(sinkTask);
         taskManager.submitTask(mapTask);
         taskManager.submitTask(sourceTask);
 
+        // Establish connections between operators in the TaskManager's ExecutionGraph
+        taskManager.connectOperators(JOB_ID, sourceTask.getOperatorId(), mapTask.getOperatorId());
+        taskManager.connectOperators(JOB_ID, mapTask.getOperatorId(), sinkTask.getOperatorId());
 
-        // Create and submit the job
+        // Create and submit the job (for future use when JobManager API is complete)
         Job job = new Job();
         job.setJobId(JOB_ID);
         job.setTasks(List.of(sourceTask, mapTask, sinkTask));
         
-        log.info("Submitting job: {}", JOB_ID);
+        log.info("Job created: {}", JOB_ID);
+        // Note: JobManager.submitJob() and Job.setExecutionGraph() are not yet implemented
 
         // For demo purposes, let the pipeline run for a while
         log.info("Pipeline started. Running for 30 seconds...");

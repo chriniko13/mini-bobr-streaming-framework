@@ -2,12 +2,16 @@ package com.third.mini.bobr.framework.taskmanager;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 /**
  * Represents an update to a task's status.
  */
 @Data
 @AllArgsConstructor
+@EqualsAndHashCode
+@ToString
 public final class TaskStatusUpdate {
 
     private final String taskId;

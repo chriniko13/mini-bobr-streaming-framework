@@ -130,7 +130,8 @@ public final class JobManager {
             return;
         }
 
-        statuses.stream().filter(rec -> Objects.equals(rec.getTaskId(), taskId))
+        statuses.stream()
+                .filter(rec -> Objects.equals(rec.getTaskId(), taskId))
                 .forEach(rec -> {
                     log.info("Will update taskStatus of jobId: {} and taskId: {} with status: {} to workerId: {}",
                             jobId, rec.getTaskId(), status, workerId

@@ -28,6 +28,8 @@
 
     <dependencyManagement>
         <dependencies>
+
+            <!-- Start: Dev Dependencies -->
             <dependency>
                 <groupId>com.minibobr</groupId>
                 <artifactId>common</artifactId>
@@ -63,6 +65,42 @@
                 <version>1.18.34</version>
                 <scope>provided</scope>
             </dependency>
+            <!-- End: Dev Dependencies -->
+
+
+            <!-- Start: Test Dependencies -->
+            <dependency>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter</artifactId>
+                <version>5.10.1</version>
+                <scope>test</scope>
+            </dependency>
+
+
+            <dependency>
+                <groupId>org.mockito</groupId>
+                <artifactId>mockito-core</artifactId>
+                <version>5.11.0</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/org.awaitility/awaitility -->
+            <dependency>
+                <groupId>org.awaitility</groupId>
+                <artifactId>awaitility</artifactId>
+                <version>4.2.0</version>
+                <scope>test</scope>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/org.assertj/assertj-core -->
+            <dependency>
+                <groupId>org.assertj</groupId>
+                <artifactId>assertj-core</artifactId>
+                <version>3.27.3</version>
+                <scope>test</scope>
+            </dependency>
+            <!-- End: Test Dependencies -->
+
 
         </dependencies>
     </dependencyManagement>

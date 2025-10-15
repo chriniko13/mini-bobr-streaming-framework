@@ -18,11 +18,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 @Slf4j
-public final class TaskManager implements TaskExecutor.TaskStatusUpdater {
+public final class TaskManager implements TaskStatusUpdater {
 
     private final String taskManagerId;
+
     private final String jobManagerHost;
     private final int jobManagerPort;
+
     private final int localPort;
 
     private final ExecutorService taskExecutorService;
@@ -106,7 +108,9 @@ public final class TaskManager implements TaskExecutor.TaskStatusUpdater {
         ExecutionGraph executionGraph = executionGraphByJobsIds.computeIfAbsent(jobId, key -> new ExecutionGraph(jobId));
 
         // Add the operator to the execution graph
-        executionGraph.addOperator(task.getOperatorId(), task.getOperator(), task.getTaskId());
+        executionGraph.addOperator(task.getOperatorId(), task.getOperator(),
+                task.getTaskId(), task
+        );
 
         
         // Create and start task executor with the execution graph
@@ -115,6 +119,26 @@ public final class TaskManager implements TaskExecutor.TaskStatusUpdater {
         
         // Submit for execution
         taskExecutorService.submit(executor);
+        
+        log.info("Task {} submitted and started", task.getTaskId());
+    }
+
+    /**
+     * Establishes connections between operators in the execution graph for a given job.
+     * This must be called after all tasks for the job have been submitted.
+     * 
+     * @param jobId The job ID
+     * @param fromOperatorId The source operator ID
+     * @param toOperatorId The target operator ID
+     */
+    public void connectOperators(String jobId, String fromOperatorId, String toOperatorId) {
+        ExecutionGraph executionGraph = executionGraphByJobsIds.get(jobId);
+        if (executionGraph == null) {
+            throw new IllegalStateException("No execution graph found for job: " + jobId);
+        }
+        
+        executionGraph.connectOperators(fromOperatorId, toOperatorId);
+        log.info("Connected operators: {} -> {} in job {}", fromOperatorId, toOperatorId, jobId);
     }
 
     @Override
@@ -157,7 +181,9 @@ public final class TaskManager implements TaskExecutor.TaskStatusUpdater {
         // Map our internal status to the common TaskStatus
         final TaskStatus.Status status = switch (statusUpdate.getStatus()) {
             case RUNNING -> TaskStatus.Status.RUNNING;
+            //
             case COMPLETED -> TaskStatus.Status.COMPLETED;
+            //
             case FAILED -> TaskStatus.Status.FAILED;
             case CANCELED -> TaskStatus.Status.FAILED; // Map canceled to failed for now
         };

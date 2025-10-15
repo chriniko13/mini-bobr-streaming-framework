@@ -1,5 +1,7 @@
 package com.third.mini.bobr.framework.common.operator;
 
+import java.util.Objects;
+
 /**
  * Interface for sink operators that consume data.
  * 
@@ -16,6 +18,8 @@ public interface SinkFunction<T> extends Operator<T, Void> {
     
     @Override
     default void process(T value, Output<Void> output) throws Exception {
+        Objects.requireNonNull(value, "Value cannot be null");
+
         write(value);
     }
     
